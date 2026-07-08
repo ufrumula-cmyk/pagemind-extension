@@ -44,6 +44,15 @@ PageMind 的核心思路是把用户浏览过的高价值网页保存成本地�
 - SiliconFlow Chat Completions API
 - SiliconFlow Embeddings API
 
+## 技术亮点
+
+- 从 0 到 1 完成 Chrome 扩展的信息管理、AI 分析与语义检索闭环。
+- 使用 IndexedDB 实现本地优先的数据持久化，避免引入后端复杂度。
+- 接入 Chat Completion 与 Embeddings，实现网页摘要、标签生成和语义检索。
+- 在本地使用 cosine similarity 完成语义相似度排序，结果过程更容易解释。
+- 将 popup 搜索入口与 options 管理后台拆分，提升浏览器插件小窗口的可用性。
+- 明确隐私与合规边界，避免爬虫、平台采集、敏感页面索引和 API Key 泄漏。
+
 ## 项目架构
 
 ```text

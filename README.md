@@ -1,12 +1,14 @@
-# Recall
+# PageMind
 
-Recall 是一个本地优先的 Chrome 扩展，用于保存网页、抽取正文、生成摘要与标签，并支持基于本地向量的自然语言搜索。
+PageMind 是一个本地优先的 Chrome 扩展，用于保存网页、抽取正文、生成摘要与标签，并支持基于本地向量的自然语言搜索。
 
 项目基于 Manifest V3、Vite、React、CRXJS、IndexedDB、Readability 和 SiliconFlow API 构建，适合作为浏览器扩展、AI 应用、本地数据管理和语义搜索方向的展示项目。
 
+PageMind was formerly developed under the working name Recall.
+
 ## 项目简介
 
-Recall 的核心思路是把用户浏览过的高价值网页保存成本地知识库：
+PageMind 的核心思路是把用户浏览过的高价值网页保存成本地知识库：
 
 - 网页正文保存在浏览器本地 IndexedDB 中。
 - 摘要、标签和向量由 SiliconFlow API 生成。
@@ -83,7 +85,7 @@ src/
 5. 文章基础信息写入 IndexedDB，包括 `title`、`url`、`content`、`excerpt` 和 `wordCount`。
 6. 如果已配置 SiliconFlow API Key，继续生成 `summary`、`tags` 和 `embedding`。
 7. Popup 展示收藏列表、摘要、标签、向量状态和保存时间。
-8. 用户输入自然语言搜索时，Recall 生成 query embedding。
+8. 用户输入自然语言搜索时，PageMind 生成 query embedding。
 9. 本地计算 query embedding 与文章 embedding 的 cosine similarity。
 10. 按相似度排序展示 Top 5 搜索结果。
 
@@ -91,7 +93,7 @@ src/
 
 1. 用户在 Options Page 中主动开启 `自动索引模式`。
 2. Content script 只在普通 `http://` 和 `https://` 页面运行。
-3. 页面停留超过 15 秒后，Recall 使用保守正文抽取策略读取 `article`、`main`、`[role="main"]` 或 `body` 文本。
+3. 页面停留超过 15 秒后，PageMind 使用保守正文抽取策略读取 `article`、`main`、`[role="main"]` 或 `body` 文本。
 4. 正文少于 500 字、重复 URL、本地地址或敏感页面会被跳过。
 5. Background service worker 再次检查开关和 URL 去重后写入 IndexedDB。
 6. 如果已配置 SiliconFlow API Key，自动生成摘要、标签和向量。
@@ -102,7 +104,7 @@ src/
 安装依赖：
 
 ```powershell
-cd D:\code\Recall
+cd PageMind
 npm install
 ```
 
@@ -118,10 +120,10 @@ npm run dev
 npm run build
 ```
 
-构建产物会输出到：
+构建产物会输出到项目的 `dist` 目录：
 
 ```text
-D:\code\Recall\dist
+dist/
 ```
 
 ## Chrome 加载方式
@@ -129,14 +131,14 @@ D:\code\Recall\dist
 1. 打开 `chrome://extensions`。
 2. 开启右上角的“开发者模式”。
 3. 点击“加载已解压的扩展程序”。
-4. 选择 `D:\code\Recall\dist`。
-5. 点击浏览器工具栏中的 Recall 图标打开 popup。
+4. 选择项目中的 `dist` 目录。
+5. 点击浏览器工具栏中的 PageMind 图标打开 popup。
 
 每次重新执行 `npm run build` 后，需要在 `chrome://extensions` 中刷新扩展。
 
 ## 使用说明
 
-- 保存网页：打开目标网页，点击 Recall popup 中的 `保存当前页面`。
+- 保存网页：打开目标网页，点击 PageMind popup 中的 `保存当前页面`。
 - 打开网页：在收藏列表或搜索结果中点击文章标题。
 - 来源筛选：在 popup 中选择 `全部收藏`、`手动收藏` 或 `自动索引`。
 - 搜索收藏：在搜索框输入自然语言问题，按 Enter 执行搜索。
@@ -146,16 +148,16 @@ D:\code\Recall\dist
 - 自动索引：点击右上角齿轮图标打开设置，开启 `自动索引模式` 后，普通内容页停留超过 15 秒会尝试自动保存。
 - 自动索引状态：popup 会显示最近一次自动索引的成功、跳过或失败原因。
 - 导出收藏：在设置页的 `数据备份` 区域点击 `导出收藏数据`。
-- 导入收藏：在设置页的 `数据备份` 区域点击 `导入收藏数据`，选择 Recall 导出的 JSON 文件，确认后会合并到当前收藏。
+- 导入收藏：在设置页的 `数据备份` 区域点击 `导入收藏数据`，选择 PageMind 导出的 JSON 文件，确认后会合并到当前收藏。
 
 ## API Key 配置说明
 
-Recall 使用 SiliconFlow API 生成摘要、标签和向量。
+PageMind 使用 SiliconFlow API 生成摘要、标签和向量。
 自动索引保存成功后，如果已配置 API Key，也会调用 SiliconFlow API，可能产生用量消耗。
 
 配置方式：
 
-1. 打开 Recall popup。
+1. 打开 PageMind popup。
 2. 点击右上角齿轮图标打开设置。
 3. 输入 SiliconFlow API Key。
 4. 点击 `保存`。
@@ -169,7 +171,7 @@ Recall 使用 SiliconFlow API 生成摘要、标签和向量。
 
 ## 数据备份说明
 
-- 导出文件名类似 `recall-export-YYYY-MM-DD.json`。
+- 导出文件名类似 `pagemind-export-YYYY-MM-DD.json`。
 - 导出的 JSON 只包含 articles 数据，不包含 SiliconFlow API Key。
 - 导出字段包括标题、URL、正文、预览、字数、摘要、标签、embedding、AI 状态、向量状态、保存时间、来源和向量模型等文章信息。
 - 导出的 JSON 可能包含网页正文、摘要和 embedding，用户应妥善保管。
@@ -180,10 +182,10 @@ Recall 使用 SiliconFlow API 生成摘要、标签和向量。
 
 - 收藏文章、正文、摘要、标签和 embedding 默认保存在当前浏览器本地 IndexedDB。
 - SiliconFlow API Key 保存在当前浏览器本地 `chrome.storage.local`，不会写入代码、IndexedDB 或导出 JSON。
-- Recall 不提供自建后端、账户系统或云同步能力。
+- PageMind 不提供自建后端、账户系统或云同步能力。
 - 手动保存时，只会处理用户当前主动保存的页面。
 - 自动索引默认关闭，只有用户主动开启后才会处理普通 `http://` 和 `https://` 页面。
-- Recall 不读取全部浏览器历史记录，也不请求 `chrome.history` 权限。
+- PageMind 不读取全部浏览器历史记录，也不请求 `chrome.history` 权限。
 - 自动索引会跳过登录、支付、账户、密码、设置、后台管理等敏感页面。
 - 配置 SiliconFlow API Key 后，摘要、标签、embedding 和语义搜索会向 SiliconFlow API 发送必要文本内容。
 - 导出的 JSON 可能包含网页正文、摘要和 embedding，应避免公开上传或提交到 Git 仓库。
@@ -191,7 +193,7 @@ Recall 使用 SiliconFlow API 生成摘要、标签和向量。
 ## 自动索引模式说明
 
 - 自动索引模式默认关闭。
-- Recall 不会读取全部浏览器历史记录，也不请求 `chrome.history` 权限。
+- PageMind 不会读取全部浏览器历史记录，也不请求 `chrome.history` 权限。
 - 只有用户主动开启后，才会处理之后浏览的普通 `http://` 和 `https://` 页面。
 - 自动索引会跳过 `chrome://`、`edge://`、扩展页面、`about:`、`file://`、`localhost` 和 `127.0.0.1`。
 - 自动索引会通过 URL、标题和表单特征跳过登录、支付、账户、购物车、账单、密码、设置、个人资料和后台管理等敏感页面。

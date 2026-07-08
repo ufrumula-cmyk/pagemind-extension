@@ -1,7 +1,8 @@
 {
-  "name": "recall",
+  "name": "pagemind",
   "private": true,
   "version": "0.1.0",
+  "description": "AI-powered semantic bookmark extension",
   "type": "module",
   "scripts": {
     "dev": "vite",

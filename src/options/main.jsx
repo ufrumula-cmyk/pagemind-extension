@@ -113,7 +113,7 @@ function OptionsPage() {
       const downloadLink = document.createElement('a')
 
       downloadLink.href = downloadUrl
-      downloadLink.download = `recall-export-${getTodayString()}.json`
+      downloadLink.download = `pagemind-export-${getTodayString()}.json`
       document.body.append(downloadLink)
       downloadLink.click()
       downloadLink.remove()
@@ -160,7 +160,7 @@ function OptionsPage() {
       )
     } catch {
       setBackupStatusType('error')
-      setBackupStatusMessage('导入文件格式错误，请选择 Recall 导出的 JSON 文件')
+      setBackupStatusMessage('导入文件格式错误，请选择 PageMind 导出的 JSON 文件')
     } finally {
       setIsImporting(false)
     }
@@ -169,7 +169,7 @@ function OptionsPage() {
   return (
     <main className="options-page">
       <section className="settings-panel" aria-labelledby="settings-title">
-        <h1 id="settings-title">Recall 设置</h1>
+        <h1 id="settings-title">PageMind 设置</h1>
         <form className="settings-form" onSubmit={handleSave}>
           <label htmlFor="api-key">SiliconFlow API Key</label>
           <input
@@ -198,7 +198,7 @@ function OptionsPage() {
           <div>
             <h2 id="auto-index-title">自动索引模式</h2>
             <p>
-              开启后，Recall 会在普通网页停留超过 15 秒时尝试自动保存正文。
+              开启后，PageMind 会在普通网页停留超过 15 秒时尝试自动保存正文。
             </p>
           </div>
           <label className="toggle-control">
@@ -272,7 +272,7 @@ function normalizeImportedPayload(payload) {
     return payload.articles
   }
 
-  throw new Error('Invalid Recall export file')
+  throw new Error('Invalid PageMind export file')
 }
 
 function getTodayString() {

@@ -47,7 +47,7 @@ function Popup() {
     getAllArticles()
       .then(setArticles)
       .catch((error) => {
-        console.log('Recall: failed to load articles', error)
+        console.log('PageMind: failed to load articles', error)
       })
 
     getSiliconFlowApiKey()
@@ -110,7 +110,7 @@ function Popup() {
     const tabsApi = globalThis.chrome?.tabs
 
     if (!tabsApi) {
-      console.log('Recall: Chrome tabs API is unavailable')
+      console.log('PageMind: Chrome tabs API is unavailable')
       setStatusMessage('当前浏览器不支持读取标签页')
       return
     }
@@ -122,13 +122,13 @@ function Popup() {
       const tab = await queryActiveTab(tabsApi)
 
       if (!tab) {
-        console.log('Recall: no active tab found')
+        console.log('PageMind: no active tab found')
         setStatusMessage('未找到当前标签页')
         return
       }
 
       if (typeof tab.id !== 'number' || !tab.url) {
-        console.log('Recall: active tab has no usable URL')
+        console.log('PageMind: active tab has no usable URL')
         setStatusMessage('当前页面无法保存')
         return
       }
@@ -233,7 +233,7 @@ function Popup() {
         }),
       )
     } catch (error) {
-      console.log('Recall: failed to save article', error)
+      console.log('PageMind: failed to save article', error)
       setStatusMessage('当前页面正文提取失败')
     } finally {
       setIsSaving(false)
@@ -252,7 +252,7 @@ function Popup() {
         setStatusMessage('已清空收藏')
       })
       .catch((error) => {
-        console.log('Recall: failed to clear articles', error)
+        console.log('PageMind: failed to clear articles', error)
         setStatusMessage('清空收藏失败')
       })
   }
@@ -421,8 +421,8 @@ function Popup() {
     <main className="popup">
       <header className="popup-header">
         <div>
-          <h1>Recall</h1>
-          <p>本地收藏</p>
+          <h1>PageMind</h1>
+          <p>语义化网页收藏与浏览记忆插件</p>
         </div>
         <div className="header-actions">
           <span className="article-count">{articleCountLabel}</span>
